@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VENOM BOTS AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080b09;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #101a13;
+  padding: 22px;
+  text-align: center;
+  border-bottom: 1px solid #19ff70;
+}
+
+header h1 {
+  color: #19ff70;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+header p {
+  color: #aaa;
+  font-size: 13px;
+}
+
+.chat {
+  padding: 20px;
+  height: 65vh;
+  overflow-y: auto;
+}
+
+.message {
+  background: #14251a;
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.user {
+  background: #173b25;
+  text-align: right;
+}
+
+.input-area {
+  display: flex;
+  padding: 15px;
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #19ff70;
+  background: #101a13;
+  color: white;
+  min-width: 0;
+}
+
+button {
+  background: #19ff70;
+  color: black;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🐍 VENOM BOTS</h1>
+  <p>Your Personal AI Assistant</p>
+</header>
+
+<div class="chat" id="chat">
+  <div class="message">
+    <b>VENOM BOTS:</b><br>
+    Welcome! I am VENOM BOTS.
+    How can I help you today?
+  </div>
+</div>
+
+<div class="input-area">
+  <input id="userInput"
+  placeholder="Message VENOM BOTS...">
+
+  <button onclick="sendMessage()">SEND</button>
+</div>
+
+<script>
+function sendMessage() {
+  let input = document.getElementById("userInput");
+  let chat = document.getElementById("chat");
+
+  let message = input.value.trim();
+
+  if (message === "") return;
+
+  chat.innerHTML += `
+    <div class="message user">
+      <b>YOU:</b><br>${message.replace(/[&<>"']/g, c => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;",
+        '"':"&quot;", "'":"&#39;"
+      }[c]))}
+    </div>
+  `;
+
+  chat.innerHTML += `
+    <div class="message">
+      <b>VENOM BOTS:</b><br>
+      Your message has been received!
+      My AI brain is coming soon.
+    </div>
+  `;
+
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
